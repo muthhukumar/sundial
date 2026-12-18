@@ -1,0 +1,236 @@
+@import "./tokens.css";
+
+/* Geist ships with the app (OFL, variable weight 100–900) so the type matches on every Mac. */
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --sidebar-w: 232px;
+  --inspector-w: clamp(304px, 25vw, 380px);
+  --center-pad-x: 26px;
+  --center-pad-y: 20px;
+  --drag-h: 14px;
+}
+
+@media (max-width: 1220px) {
+  :root {
+    --sidebar-w: 212px;
+    --inspector-w: 300px;
+    --center-pad-x: 20px;
+    --center-pad-y: 16px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html {
+  background: var(--ns-canvas);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--ns-canvas);
+  color: var(--ns-text);
+  font-family: var(--ns-font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+#app {
+  isolation: isolate;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ns-focus-ring);
+  outline-offset: 2px;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+::selection {
+  background: var(--ns-accent-soft);
+  color: var(--ns-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ns-line);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--ns-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ns-line-strong);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.overline {
+  font-family: var(--ns-font-sans);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--ns-text-tertiary);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--ns-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.1px;
+}
+
+.drag-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--drag-h);
+  z-index: 95;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ns-radius-xs);
+  color: var(--ns-text-secondary);
+  transition:
+    background var(--ns-dur-fast) var(--ns-ease-standard),
+    color var(--ns-dur-fast) var(--ns-ease-standard);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--ns-raised);
+  color: var(--ns-text);
+}
+
+.icon-btn:active:not(:disabled) {
+  background: var(--ns-overlay);
+}
+
+.icon-btn:disabled {
+  color: var(--ns-text-disabled);
+}
+
+.view-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--inspector-w);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.center-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--center-pad-y) var(--center-pad-x) 16px;
+  overflow: hidden;
+}
+
+.center-pane.is-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 28px;
+}
+
+.inspector {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 22px 26px;
+  border-left: 1px solid var(--ns-line-subtle);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--ns-canvas);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.section-head .meta {
+  font-family: var(--ns-font-mono);
+  font-size: 10.5px;
+  color: var(--ns-text-tertiary);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
