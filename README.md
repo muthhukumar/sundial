@@ -68,5 +68,6 @@ For local development, `SUNDIAL_KNOWLEDGE_DB=/path/to/knowledgeC.db` makes the b
 
 - `npm run check` and `npm run build` pass.
 - 31 Vitest tests cover date formatting, local-midnight splitting, merge rules, switch rates, live state, hour breakdowns, time-of-day pacing, weekday baselines, weekly/period comparisons and observation wording.
-- Rust unit tests cover Apple-epoch conversion, missing database handling and reading/filtering usage rows.
-- Installed to `/Applications/Sundial.app`; verified visually in dark and daylight on real Screen Time data.
+- 3 Rust unit tests cover Apple-epoch conversion, missing database handling and reading/filtering usage rows from the real ledger.
+- Installed to `/Applications/Sundial.app`, signed with **Local Code Signing** (bundle id `dev.muthukumar.sundial`, 6.3 MB), reading real Screen Time data.
+- Visually verified on the release build in Night and Daylight: Day dial (hover, pin, app detail), Rhythm (day preview, hour preview), Insights (period switch, app atlas), Focus view, and the permission screen (denied → recheck → loads) at both 1440×920 and the 1040×700 minimum size.
